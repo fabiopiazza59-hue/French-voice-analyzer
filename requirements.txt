@@ -7,4 +7,4 @@ numpy>=1.24.0
 pandas>=1.5.0
 torchmetrics>=1.2.1
 requests>=2.31.0
-speechmos=0.0.1.1
+speechmos==0.0.1.1
