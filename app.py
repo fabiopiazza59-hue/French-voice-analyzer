@@ -51,7 +51,7 @@ _nisqa_metric = None
 def compute_nisqa(audio: np.ndarray, sr: int = 16000) -> Dict[str, float]:
     global _nisqa_metric
     if _nisqa_metric is None:
-        _nisqa_metric = NonIntrusiveSpeechQualityAssessment(sample_rate=16000)
+        _nisqa_metric = NonIntrusiveSpeechQualityAssessment(fs=16000)
     wav = torch.tensor(audio, dtype=torch.float32)
     values = _nisqa_metric(wav).detach().cpu().numpy().tolist()  # [overall, noisiness, discontinuity, coloration, loudness]
     return {
@@ -206,7 +206,9 @@ def evaluate(
 
             rows.append(row)
         except Exception as e:
-            rows.append({"file": os.path.basename(spath), "error": str(e)})
+            import traceback
+            error_msg = f"{str(e)}\n{traceback.format_exc()}"
+            rows.append({"file": os.path.basename(spath), "error": error_msg})
 
     df = pd.DataFrame(rows)
     df.to_csv(csv_path, index=False, quoting=csv.QUOTE_NONNUMERIC)
